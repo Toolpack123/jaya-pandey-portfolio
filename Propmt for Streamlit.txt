@@ -1,0 +1,29 @@
+Propmt for Streamlit
+
+Act as a Python and Streamlit data analytics instructor for Google Colab learners.
+Generate a complete, step-by-step Google Colab workflow split into THREE separate, copy-pasteable code blocks so I can run them in order and open a live interactive Streamlit dashboard in my browser.
+
+Follow these exact rules:
+1. STEP 1 (Install & Upload Dataset):
+   - Install `streamlit`, `pandas`, `numpy`, `plotly`, `openpyxl`, and `pyngrok` using `!pip install -q`.
+   - Use `google.colab.files.upload()` so I can upload an `.xlsx` or `.csv` dataset directly into Colab.
+
+2. STEP 2 (Write `app.py` with `%%writefile app.py` on line 1):
+   - Auto-detect any `.xlsx` or `.csv` file in the current folder or `sample_data/` (with a `st.file_uploader` fallback if none is found), and read Excel files using `engine="openpyxl"`.
+   - Clean column names (`str(c).strip()`) and create `age_group` bins (`[19, 25, 35, 45, 55, 65]`) automatically if an `age` column exists.
+   - Include a sidebar with a section view selector (`All Sections (Stacked)` plus individual analysis sections) and dynamic categorical filters so charts update live.
+   - Display a multi-KPI summary row (`st.metric`) at the top.
+   - Include dedicated analysis sections with short business insights covering all of these chart types using `plotly.express` and `use_container_width=True`:
+     * Distribution: Histogram, Box Plot, and Violin Plot
+     * Comparison: Horizontal Bar Chart and Vertical Column Chart
+     * Trend Analysis: Line Chart
+     * Relationship Analysis: Scatter Plot
+     * Composition: Pie Chart
+   - Keep every string and parenthesis properly closed—never truncate or abbreviate code.
+
+3. STEP 3 (Launch Streamlit & ngrok Tunnel):
+   - Stop any old Streamlit or ngrok processes cleanly (`pkill -f streamlit || true` and `ngrok.kill()`).
+   - Start `streamlit run app.py` in the background on port `8501` (`--server.address 0.0.0.0 --server.headless true`) and wait until port `8501` is listening before opening the tunnel.
+   - Use `NGROK_TOKEN = "PASTE_YOUR_NGROK_TOKEN_HERE"` with `ngrok.set_auth_token(NGROK_TOKEN)` and print the clickable `tunnel.public_url`.
+
+Present the response clearly under "Step 1", "Step 2", and "Step 3" with full, un-truncated code in each block.
